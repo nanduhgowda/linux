@@ -557,6 +557,10 @@ static int __init of_platform_default_populate_init(void)
 				of_platform_device_create(node, buf, NULL);
 		}
 
+		if (IS_ENABLED(CONFIG_FW_CFG_SYSFS)) {
+			for_each_compatible_node(node, NULL, "qemu,fw-cfg-mmio")
+				of_platform_device_create(node, NULL, NULL);
+		}
 	} else {
 		/*
 		 * Handle certain compatibles explicitly, since we don't want to create
